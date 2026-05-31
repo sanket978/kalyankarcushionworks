@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Public profile information for a user.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "createdAt"]
+    },
+    "UserData": {
+      "title": "User Private Data",
+      "description": "Private sensitive data for a user.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "wishlist": { 
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "cart": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "integer" },
+              "quantity": { "type": "integer" }
+            }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "AdminUser": {
+      "title": "Admin User",
+      "description": "Information about an administrative user.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string" },
+        "assignedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product information.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "img": { "type": "string" },
+        "category": { "type": "string" },
+        "subCategory": { "type": "string" },
+        "features": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "type": { "type": "string" },
+        "badge": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}/public/profile": {
+      "schema": "UserProfile",
+      "description": "User's public profile"
+    },
+    "/users/{userId}/private/data": {
+      "schema": "UserData",
+      "description": "User's private data including wishlist and cart"
+    },
+    "/admins/{userId}": {
+      "schema": "AdminUser",
+      "description": "Administrative users table"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Store products"
+    }
+  }
+}

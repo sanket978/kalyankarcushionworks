@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kalyankarcushionworks.shop/sitemap.xml
